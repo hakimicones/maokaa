@@ -1,0 +1,7 @@
+{
+  "name": "FATT — Fédération Algérienne de Tennis de Table",
+  "version": "1.0.0",
+  "description": "Thème élégant et professionnel pour la Fédération Algérienne de Tennis de Table : design moderne, sobre et raffiné aux couleurs nationales.",
+  "author": "Maokaa",
+  "templates": ["home", "default", "page", "listing", "products", "news", "solutions", "about"]
+}

@@ -128,6 +128,8 @@ function render_shortcode(string $tag, array $atts, PDO $pdo): string
         case 'brands':            return render_block_brands($pdo, $title);
         case 'partners':          return render_block_partners($pdo, $title);
         case 'contact_form':      return render_block_contact_form($pdo, $title);
+        case 'gallery':           return render_block_gallery($pdo, $atts);
+        case 'gallery_album':     return render_block_gallery_album($pdo, $atts);
         case 'splide_carousel':
         case 'carousel':          return render_block_carousel($pdo, (int)($atts['slider_id'] ?? 0));
         default:                  return '';
@@ -406,4 +408,113 @@ function render_block_contact_form(PDO $pdo, string $blockTitle = ''): string
     ob_start();
     include __DIR__ . '/../app/views/partials/blocks/contact-form.php';
     return ob_get_clean();
+}
+
+/* ============================================================
+   GALERIE — shortcodes [gallery] et [gallery_album]
+   Tables : galeries (albums), galerie_images (images)
+   ============================================================ */
+
+/**
+ * [gallery] — liste des albums sous forme de cartes cliquables.
+ * Attributs : title (titre de section optionnel), limit (0 = tout)
+ * Les albums pointent vers galeries?id=N (page "galeries" gère l'affichage détaillé).
+ */
+function render_block_gallery(PDO $pdo, array $atts = []): string
+{
+    // Si un album précis est demandé via l'URL (?id= ou ?slug=), la liste ne s'affiche pas
+    if (!empty($_GET['id']) || !empty($_GET['slug'])) {
+        return '';
+    }
+
+    $blockTitle = trim($atts['title'] ?? '');
+    $limit      = (int)($atts['limit'] ?? 0);
+
+    $sql = 'SELECT g.*, (SELECT COUNT(*) FROM galerie_images gi WHERE gi.galerie_id = g.id) AS nb_images
+            FROM galeries g WHERE g.active = 1 ORDER BY g.position ASC';
+    if ($limit > 0) {
+        $sql .= ' LIMIT ' . $limit;
+    }
+    $albums = $pdo->query($sql)->fetchAll();
+
+    if (empty($albums)) {
+        return '';
+    }
+
+    $html = '<section class="py-5" style="background-color: #f8f9fa;"><div class="container">';
+    if ($blockTitle !== '') {
+        $html .= '<div class="row"><div class="col-md-12 text-center mb-5">'
+            . '<h2 class="section-title"><i class="fas fa-images me-2"></i>' . htmlspecialchars($blockTitle, ENT_QUOTES, 'UTF-8') . '</h2>'
+            . '</div></div>';
+    }
+    $html .= '<div class="row g-4">';
+
+    foreach ($albums as $album) {
+        $cover = $album['cover_image'] ?: 'themes/version4/assets/images/galerie-1.jpg';
+        $albumUrl = 'galeries?id=' . (int)$album['id'];
+        $html .= '<div class="col-sm-6 col-md-4 col-lg-3">'
+            . '<a href="' . htmlspecialchars($albumUrl, ENT_QUOTES, 'UTF-8') . '" class="d-block text-decoration-none gallery-item h-100">'
+            . '<img src="' . htmlspecialchars(BASE_URL . ltrim($cover, '/'), ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars($album['title'], ENT_QUOTES, 'UTF-8') . '">'
+            . '<div class="gallery-caption">'
+            . '<h4>' . htmlspecialchars($album['title'], ENT_QUOTES, 'UTF-8') . '</h4>'
+            . '<p><i class="fas fa-images me-1"></i>' . (int)$album['nb_images'] . ' photo' . ((int)$album['nb_images'] > 1 ? 's' : '') . '</p>'
+            . '</div></a></div>';
+    }
+
+    $html .= '</div></div></section>';
+    return $html;
+}
+
+/**
+ * [gallery_album] — album détaillé : grille d'images + lightbox CSS.
+ * Attributs : id (id de l'album) ou slug ; si absent, lit $_GET['id'] / $_GET['slug'].
+ */
+function render_block_gallery_album(PDO $pdo, array $atts = []): string
+{
+    $albumId = (int)($atts['id'] ?? ($_GET['id'] ?? 0));
+    $albumSlug = trim($atts['slug'] ?? ($_GET['slug'] ?? ''));
+
+    if ($albumId > 0) {
+        $stmt = $pdo->prepare('SELECT * FROM galeries WHERE id = ? AND active = 1');
+        $stmt->execute([$albumId]);
+        $album = $stmt->fetch();
+    } elseif ($albumSlug !== '') {
+        $stmt = $pdo->prepare('SELECT * FROM galeries WHERE slug = ? AND active = 1');
+        $stmt->execute([$albumSlug]);
+        $album = $stmt->fetch();
+    } else {
+        return '';
+    }
+
+    if (!$album) {
+        return '';
+    }
+
+    $stmt = $pdo->prepare('SELECT image FROM galerie_images WHERE galerie_id = ? ORDER BY position ASC');
+    $stmt->execute([(int)$album['id']]);
+    $images = $stmt->fetchAll();
+
+    $albumId = (int)$album['id'];
+    $html = '<section class="py-5" style="background-color: #f8f9fa;"><div class="container">';
+
+    // Fil d'Ariane + retour
+    $html .= '<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">'
+        . '<h2 class="section-title mb-0"><i class="fas fa-images me-2"></i>' . htmlspecialchars($album['title'], ENT_QUOTES, 'UTF-8') . '</h2>'
+        . '<a href="' . htmlspecialchars(BASE_URL . 'galeries', ENT_QUOTES, 'UTF-8') . '" class="btn btn-outline-primary btn-sm">'
+        . '<i class="fas fa-arrow-left me-2"></i>Toutes les galeries</a></div>';
+
+    $html .= '<div class="row g-3">';
+    $n = 0;
+    foreach ($images as $img) {
+        $n++;
+        $src = BASE_URL . ltrim($img['image'], '/');
+        $html .= '<div class="col-6 col-md-4 col-lg-3">'
+            . '<a href="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '" class="gallery-lightbox" target="_blank" rel="noopener">'
+            . '<img src="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '" '
+            . 'alt="Photo ' . $n . ' — ' . htmlspecialchars($album['title'], ENT_QUOTES, 'UTF-8') . '" '
+            . 'class="img-fluid rounded" style="width:100%;height:180px;object-fit:cover;">'
+            . '</a></div>';
+    }
+    $html .= '</div></div></section>';
+    return $html;
 }

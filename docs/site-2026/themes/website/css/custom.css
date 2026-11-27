@@ -1,0 +1,120 @@
+.events-carousel li .info-post {
+    height: 164px;
+}
+.header-post > a {
+    display: block;
+    max-height: 180px;
+}
+nav.mainmenu .navbar-brand{
+    color: #96bf11;
+    height: auto;
+    padding: 10px 15px;
+    text-align: center;
+}
+
+.titre_galerie{
+    font-size: 14px;
+}
+
+.info-player{
+    top: 121px;
+}
+.info-player h4 a{
+    line-height: 25px;
+}
+
+.dataTables_paginate {
+    text-align: center;
+}
+
+.logo img {
+    /*max-height: 119px;*/
+    max-height: 90px;
+}
+
+.img-sponsor{
+    text-align: center;
+}
+
+.img-sponsor img{
+    max-height: 95px;
+    max-width: 100%;
+}
+
+.titre_fr{
+    /*font-size: 34px;
+    font-family:Arial Black;
+    color: #3c8dbc;*/
+    color: #3c8dbc;
+    display: inline-block;
+    font-family: "Raleway",sans-serif;
+    font-size: 18px;
+}
+
+.titre_ar{
+    /*font-size: 45px;
+    color: #3c8dbc;*/
+    color: #3c8dbc;
+    display: inline-block;
+    font-size: 28px;
+    margin-top: 10px;
+    padding-bottom: 5px;
+}
+
+@media screen and (max-width: 1200px) {
+    .col-md-9.adds h1.titre_fr { font-size: 28px; }
+}
+
+.style-caption h1 {
+    line-height: 50px;
+}
+.mainmenu {
+    background-color: #3c8dbc;
+    color: #ffffff;
+}
+
+.sf-menu > li > a {
+    color: #ffffff;
+}
+
+/* ---------------------------------------------------------------- */
+#nt-example1 {
+    max-width: 620px;
+    margin: auto;
+}
+
+#nt-example1-container {
+    text-align: center;
+}
+
+#nt-example1-container i {
+    font-size: 36px;
+    margin: 8px;
+    cursor: pointer;
+    -webkit-transition: all 0.1s ease-in-out;
+    -moz-transition: all 0.1s ease-in-out;
+    -ms-transition: all 0.1s ease-in-out;
+    -o-transition: all 0.1s ease-in-out;
+    transition: all 0.1s ease-in-out;
+}
+
+#nt-example1-container i:hover {
+    color: #333;
+}
+
+#nt-example1 li {
+    color: #4e4e4e;
+    background: #F2F2F2;
+    overflow: hidden;
+    height: 50px;
+    padding: 10px;
+    line-height: 30px;
+    list-style: none;
+    font-size: 14px;
+    text-align: left;
+    border-bottom: 1px dotted #2c8162;
+}
+
+#nt-example1 li:hover {
+    background: #FFF;
+}

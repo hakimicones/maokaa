@@ -30,6 +30,7 @@ require_once __DIR__ . '/../app/models/News.php';
 require_once __DIR__ . '/../app/models/Contact.php';
 require_once __DIR__ . '/../app/models/Content.php';
 require_once __DIR__ . '/../app/models/User.php';
+require_once __DIR__ . '/../app/models/Gallery.php';
 
 
 
@@ -42,6 +43,7 @@ $newsModel = new News($pdo);
 $contactModel = new Contact($pdo);
 $contentModel = new Content($pdo);
 $UserModel = new User($pdo);
+$galleryModel = new Gallery($pdo);
 
 
 // Obtenir les statistiques
@@ -51,11 +53,15 @@ $stats = [
     'total_brands' => $brandModel->count(),
     'total_partners' => $partnerModel->count(),
     'total_news' => $newsModel->count(),
+    'total_galeries' => $galleryModel->count(),
     'unread_messages' => $contactModel->count(true),
     'total_content_pages' => count($contentModel->listAll(false)),
     'total_users'         => $UserModel->count(), // ← AJOUTER
 
 ];
+
+// Charger les galeries pour la section
+$galeries = $galleryModel->getAll();
 
 // Déterminer la section active
 $section = $_GET['section'] ?? 'overview';
@@ -104,7 +110,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 logAudit('delete_news', 'ID: ' . $_POST['id']);
             }
             break;
-        
+
+        case 'delete_gallery':
+            if (!is_module_enabled('gallery')) break;
+            if ($galleryModel->delete($_POST['id'])) {
+                setFlash('success', 'Galerie supprimée avec succès');
+                logAudit('delete_gallery', 'ID: ' . $_POST['id']);
+            }
+            break;
+
+        case 'toggle_gallery':
+            if (!is_module_enabled('gallery')) break;
+            $album = $galleryModel->getById((int)$_POST['id']);
+            if ($album) {
+                $galleryModel->update($album['id'], [
+                    'title'       => $album['title'],
+                    'cover_image' => $album['cover_image'],
+                    'position'    => $album['position'],
+                    'active'      => $album['active'] ? 0 : 1,
+                ]);
+                setFlash('success', 'Visibilité de la galerie modifiée');
+                logAudit('toggle_gallery', 'ID: ' . $_POST['id']);
+            }
+            break;
+
         case 'delete_message':
             if (!is_module_enabled('messages')) break;
             if ($contactModel->delete($_POST['id'])) {
@@ -762,6 +791,13 @@ $csrfToken = generateCSRFToken();
                 </a>
             </li>
             <?php endif; ?>
+            <?php if (is_module_enabled('gallery')): ?>
+            <li class="nav-item">
+                <a href="?section=gallery" class="nav-link <?php echo $section === 'gallery' ? 'active' : ''; ?>">
+                    <i class="fas fa-images"></i> Galeries
+                </a>
+            </li>
+            <?php endif; ?>
             <?php if (is_module_enabled('messages')): ?>
             <li class="nav-item">
                 <a href="?section=messages" class="nav-link <?php echo $section === 'messages' ? 'active' : ''; ?>">
@@ -888,6 +924,14 @@ $csrfToken = generateCSRFToken();
                     <div class="stat-card">
                         <h3><?php echo $stats['total_news']; ?></h3>
                         <p>Actualités</p>
+                    </div>
+                </div>
+                <?php endif; ?>
+                <?php if (is_module_enabled('gallery')): ?>
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card">
+                        <h3><?php echo $stats['total_galeries']; ?></h3>
+                        <p>Galeries</p>
                     </div>
                 </div>
                 <?php endif; ?>
@@ -1299,6 +1343,72 @@ $csrfToken = generateCSRFToken();
         </div>
         <?php endif; ?>
         
+        <!-- Gallery Section -->
+        <?php if (is_module_enabled('gallery')): ?>
+        <div class="content-section <?php echo $section === 'gallery' ? 'active' : ''; ?>" id="gallery">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3>Gestion des Galeries</h3>
+                <a href="gallery/create.php" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Ajouter une galerie
+                </a>
+            </div>
+
+            <div class="data-table">
+                <table class="table table-hover mb-0" id="dt-gallery" data-datatable data-dt-columns='[{"select":5,"sortable":false}]'>
+                    <thead>
+                        <tr>
+                            <th>Couverture</th>
+                            <th>Titre</th>
+                            <th>Slug</th>
+                            <th>Photos</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($galeries as $album): ?>
+                        <tr>
+                            <td>
+                                <?php if (!empty($album['cover_image'])): ?>
+                                <img src="<?php echo BASE_URL . htmlspecialchars($album['cover_image']); ?>" alt="" style="width:60px;height:40px;object-fit:cover;border-radius:4px;">
+                                <?php else: ?>
+                                <span class="text-muted">—</span>
+                                <?php endif; ?>
+                            </td>
+                            <td><?php echo htmlspecialchars($album['title']); ?></td>
+                            <td><code><?php echo htmlspecialchars($album['slug']); ?></code></td>
+                            <td><span class="badge bg-secondary"><?php echo (int)$album['nb_images']; ?></span></td>
+                            <td>
+                                <span class="badge <?php echo $album['active'] ? 'bg-success' : 'bg-warning'; ?>">
+                                    <?php echo $album['active'] ? 'Visible' : 'Masquée'; ?>
+                                </span>
+                            </td>
+                            <td>
+                                <a href="gallery/edit.php?id=<?php echo $album['id']; ?>" class="btn btn-sm btn-primary btn-action">Éditer</a>
+                                <a href="<?php echo BASE_URL; ?>galeries?id=<?php echo $album['id']; ?>" target="_blank" class="btn btn-sm btn-outline-secondary btn-action" title="Voir sur le site"><i class="fas fa-eye"></i></a>
+                                <form method="POST" style="display: inline;">
+                                    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>">
+                                    <input type="hidden" name="action" value="toggle_gallery">
+                                    <input type="hidden" name="id" value="<?php echo $album['id']; ?>">
+                                    <button type="submit" class="btn btn-sm btn-outline-warning btn-action" title="<?php echo $album['active'] ? 'Masquer' : 'Afficher'; ?>">
+                                        <i class="fas fa-<?php echo $album['active'] ? 'eye-slash' : 'eye'; ?>"></i>
+                                    </button>
+                                </form>
+                                <form method="POST" style="display: inline;">
+                                    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>">
+                                    <input type="hidden" name="action" value="delete_gallery">
+                                    <input type="hidden" name="id" value="<?php echo $album['id']; ?>">
+                                    <button type="submit" class="btn btn-sm btn-danger btn-action" onclick="return confirm('Confirmer la suppression de cette galerie et de toutes ses photos ?')">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <?php endif; ?>
+
         <!-- Messages Section -->
         <?php if (is_module_enabled('messages')): ?>
         <div class="content-section <?php echo $section === 'messages' ? 'active' : ''; ?>" id="messages">
