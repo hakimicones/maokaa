@@ -1,6 +1,6 @@
-﻿// themes/default/assets/js/site-editing.js
-// Ã‰dition inline rÃ©utilisable des rÃ©glages du site (header / footer).
-// Rendu actif uniquement pour l'administrateur connectÃ©.
+// themes/default/assets/js/site-editing.js
+// Édition inline réutilisable des réglages du site (header / footer).
+// Rendu actif uniquement pour l'administrateur connecté.
 (function () {
     'use strict';
 
@@ -17,7 +17,7 @@
 
     if (!csrfToken) return;
 
-    /* ---------- Petit utilitaire modal rÃ©utilisable ---------- */
+    /* ---------- Petit utilitaire modal réutilisable ---------- */
     function openModal(html) {
         var overlay = document.createElement('div');
         overlay.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,10,25,0.65);z-index:99999;display:flex;align-items:center;justify-content:center;padding:1rem;';
@@ -53,9 +53,9 @@
         return footer;
     }
 
-    /* ---------- Ã‰dition inline des textes (data-ie-setting) ---------- */
+    /* ---------- Édition inline des textes (data-ie-setting) ---------- */
     document.querySelectorAll('[data-ie-setting]').forEach(function (el) {
-        // Le nom du logo s'Ã©dite via sa propre fenÃªtre de style
+        // Le nom du logo s'édite via sa propre fenêtre de style
         if (el.getAttribute('data-ie-setting') === 'site_name') return;
 
         el.setAttribute('contenteditable', 'true');
@@ -91,7 +91,7 @@
             self.classList.add('ie-saving');
 
             var key = self.getAttribute('data-ie-setting');
-            // Normaliser les espaces insÃ©cables en espaces normales
+            // Normaliser les espaces insécables en espaces normales
             var clean = current.replace(/\u00A0/g, ' ').replace(/&nbsp;/gi, ' ');
 
             fetch(baseUrl + 'includes/inline_edit_setting.php', {
@@ -125,7 +125,7 @@
         });
     });
 
-    /* ---------- Ã‰dition du logo (data-ie-logo) ---------- */
+    /* ---------- Édition du logo (data-ie-logo) ---------- */
     function openLogoEditor() {
         var currentImg = document.querySelector('img[data-ie-logo]');
         var hasLogo = currentImg !== null;
@@ -139,8 +139,8 @@
             '<h3 style="margin:0 0 0.3rem;font-size:1.15rem;color:#1A1A2E;">Modifier le logo</h3>' +
             '<p style="margin:0 0 1rem;font-size:0.85rem;color:#777;">Choisissez une nouvelle image (PNG, JPEG ou WebP, max 2 Mo).</p>' +
             '<div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">' +
-                '<img data-ie-preview src="" alt="AperÃ§u du logo" style="max-height:56px;max-width:160px;border-radius:10px;' + (hasLogo ? '' : 'display:none;') + '">' +
-                '<div style="font-size:0.85rem;color:#999;">AperÃ§u</div>' +
+                '<img data-ie-preview src="" alt="Aperçu du logo" style="max-height:56px;max-width:160px;border-radius:10px;' + (hasLogo ? '' : 'display:none;') + '">' +
+                '<div style="font-size:0.85rem;color:#999;">Aperçu</div>' +
             '</div>' +
             '<input type="file" data-ie-file accept="image/png,image/jpeg,image/webp" style="width:100%;margin-bottom:1rem;">' +
             '<p data-ie-msg style="margin:0 0 1rem;font-size:0.85rem;color:#c0392b;display:none;"></p>' +
@@ -205,7 +205,7 @@
                 }
             })
             .catch(function () {
-                msg.textContent = 'Erreur rÃ©seau.';
+                msg.textContent = 'Erreur réseau.';
                 msg.style.display = 'block';
                 var saveBtn = overlay.querySelector('[data-ie-save]');
                 if (saveBtn) saveBtn.disabled = false;
@@ -222,7 +222,7 @@
         });
     });
 
-    /* ---------- Ã‰dition du style du logo (data-ie-color-edit) ---------- */
+    /* ---------- Édition du style du logo (data-ie-color-edit) ---------- */
     function brandValue(key, fallback) {
         if (window.__ieBrand && window.__ieBrand[key] !== undefined && window.__ieBrand[key] !== '') {
             return window.__ieBrand[key];
@@ -271,7 +271,7 @@
         var underline = brandValue('underline', 0);
 
         var fontOptions = [
-            ['', 'Police par dÃ©faut'],
+            ['', 'Police par défaut'],
             ['"Playfair Display", serif', 'Playfair Display'],
             ['Georgia, serif', 'Georgia'],
             ['"Times New Roman", serif', 'Times New Roman'],
@@ -284,12 +284,12 @@
         }).join('');
 
         var sizeOptions = [
-            ['', 'Taille par dÃ©faut'],
+            ['', 'Taille par défaut'],
             ['1rem', 'Petit'],
             ['1.3rem', 'Moyen'],
             ['1.5rem', 'Grand'],
-            ['1.8rem', 'TrÃ¨s grand'],
-            ['2.1rem', 'Ã‰norme']
+            ['1.8rem', 'Très grand'],
+            ['2.1rem', 'Énorme']
         ].map(function (s) {
             return '<option value="' + esc(s[0]) + '"' + (fontSize === s[0] ? ' selected' : '') + '>' + esc(s[1]) + '</option>';
         }).join('');
@@ -300,19 +300,19 @@
         var body = document.createElement('div');
         body.style.cssText = 'padding:1.4rem 1.25rem 0;';
         body.innerHTML =
-            '<h3 style="margin:0 0 0.9rem;font-size:1.05rem;color:#1A1A2E;">Ã‰diteur du logo</h3>' +
+            '<h3 style="margin:0 0 0.9rem;font-size:1.05rem;color:#1A1A2E;">Éditeur du logo</h3>' +
             /* Barre d'outils compacte */
             '<div style="display:flex;align-items:center;gap:0.35rem;border:1px solid #d0d0e0;border-radius:10px;padding:0.4rem 0.5rem;margin-bottom:0.7rem;background:#fff;flex-wrap:wrap;">' +
                 '<button type="button" data-ie-tool="bold" title="Gras" style="width:32px;height:30px;border:1px solid transparent;background:' + (bold ? '#96bf11' : '#fff') + ';color:' + (bold ? '#fff' : '#333') + ';border-radius:6px;font-weight:700;cursor:pointer;">B</button>' +
                 '<button type="button" data-ie-tool="italic" title="Italique" style="width:32px;height:30px;border:1px solid transparent;background:' + (italic ? '#96bf11' : '#fff') + ';color:' + (italic ? '#fff' : '#333') + ';border-radius:6px;font-style:italic;font-weight:700;cursor:pointer;">I</button>' +
-                '<button type="button" data-ie-tool="underline" title="SoulignÃ©" style="width:32px;height:30px;border:1px solid transparent;background:' + (underline ? '#96bf11' : '#fff') + ';color:' + (underline ? '#fff' : '#333') + ';border-radius:6px;text-decoration:underline;font-weight:700;cursor:pointer;">U</button>' +
+                '<button type="button" data-ie-tool="underline" title="Souligné" style="width:32px;height:30px;border:1px solid transparent;background:' + (underline ? '#96bf11' : '#fff') + ';color:' + (underline ? '#fff' : '#333') + ';border-radius:6px;text-decoration:underline;font-weight:700;cursor:pointer;">U</button>' +
                 '<span style="width:1px;height:20px;background:#e0e0ee;margin:0 0.15rem;"></span>' +
                 '<input type="color" data-ie-color-main value="' + esc(mainColor) + '" title="Couleur du texte" style="width:34px;height:30px;border:1px solid #d0d0e0;border-radius:6px;cursor:pointer;padding:0;background:#fff;">' +
                 '<span style="width:1px;height:20px;background:#e0e0ee;margin:0 0.15rem;"></span>' +
                 '<select data-ie-font title="Police" style="max-width:120px;padding:0.25rem 0.3rem;border:1px solid #d0d0e0;border-radius:6px;font-size:0.8rem;">' + fontOptions + '</select>' +
                 '<select data-ie-size title="Taille" style="max-width:80px;padding:0.25rem 0.3rem;border:1px solid #d0d0e0;border-radius:6px;font-size:0.8rem;">' + sizeOptions + '</select>' +
             '</div>' +
-            /* Zone de texte Ã©ditÃ©e en direct (WYSIWYG) */
+            /* Zone de texte éditée en direct (WYSIWYG) */
             '<div data-ie-brand-name contenteditable="true" spellcheck="false" style="border:1px dashed #d0d0e0;border-radius:10px;padding:0.8rem 1rem;background:#fafafe;text-align:center;min-height:56px;outline:none;line-height:1.4;"></div>' +
             '<p data-ie-msg style="margin:0.8rem 0 1rem;font-size:0.85rem;color:#c0392b;display:none;"></p>';
 
@@ -339,7 +339,7 @@
             brandArea.setAttribute('style', 'border:1px dashed #d0d0e0;border-radius:10px;padding:0.8rem 1rem;background:#fafafe;text-align:center;min-height:56px;outline:none;line-height:1.4;' + style);
         }
 
-        /* Applique la couleur uniquement au(x) mot(s) sÃ©lectionnÃ©(s) dans la zone. */
+        /* Applique la couleur uniquement au(x) mot(s) sélectionné(s) dans la zone. */
         function applyColorToSelection(color) {
             var sel = window.getSelection();
             if (!sel) return;
@@ -347,7 +347,7 @@
             if (hasSelection) {
                 document.execCommand('foreColor', false, color);
             } else {
-                /* Aucune sÃ©lection : appliquer Ã  tout le texte */
+                /* Aucune sélection : appliquer à tout le texte */
                 var range = document.createRange();
                 range.selectNodeContents(brandArea);
                 sel.removeAllRanges();
@@ -384,7 +384,7 @@
         box.appendChild(modalButtons(overlay, function () {
             msg.style.display = 'none';
             var newName = brandArea.textContent.replace(/\s+/g, ' ').trim() || nameText;
-            /* La couleur de base ne change pas : la pipette colore uniquement la sÃ©lection */
+            /* La couleur de base ne change pas : la pipette colore uniquement la sélection */
             var mainVal = mainColor || '#1A1A2E';
             var fontVal = fontInput.value || '';
             var sizeVal = sizeInput.value || '';
@@ -392,7 +392,7 @@
             var italicVal = isActive(italicInput) ? '1' : '0';
             var underlineVal = isActive(underlineInput) ? '1' : '0';
 
-            /* HTML riche : gardÃ© uniquement s'il contient des couleurs par mot */
+            /* HTML riche : gardé uniquement s'il contient des couleurs par mot */
             var htmlOut = brandArea.innerHTML;
             var hasColor = /<(?:span|font)[^>]*\bcolor\s*[:=]/i.test(htmlOut);
             var htmlVal = hasColor ? htmlOut : '';
@@ -443,7 +443,7 @@
                 }
             })
             .catch(function () {
-                msg.textContent = 'Erreur rÃ©seau.';
+                msg.textContent = 'Erreur réseau.';
                 msg.style.display = 'block';
                 var saveBtn = overlay.querySelector('[data-ie-save]');
                 if (saveBtn) saveBtn.disabled = false;
@@ -460,7 +460,7 @@
         });
     });
 
-    /* Cliquer sur le texte du logo ouvre l'Ã©diteur de style (admin) */
+    /* Cliquer sur le texte du logo ouvre l'éditeur de style (admin) */
     document.querySelectorAll('[data-ie-setting="site_name"]').forEach(function (el) {
         el.classList.add('ie-field');
         el.style.cursor = 'pointer';
@@ -471,7 +471,7 @@
         });
     });
 
-    /* ---------- Ã‰dition des colonnes du footer (data-ie-footer-edit) ---------- */
+    /* ---------- Édition des colonnes du footer (data-ie-footer-edit) ---------- */
     var colsContainer = document.querySelector('[data-footer-cols]');
 
     function readFooterCols() {
@@ -525,9 +525,9 @@
             var row = document.createElement('div');
             row.style.cssText = 'display:flex;gap:0.5rem;margin-bottom:0.55rem;';
             row.innerHTML =
-                '<input type="text" data-ie-label placeholder="LibellÃ©" style="flex:1;padding:0.5rem 0.7rem;border:1px solid #d0d0e0;border-radius:8px;font-size:0.9rem;" value="' + esc(link.label || '') + '">' +
+                '<input type="text" data-ie-label placeholder="Libellé" style="flex:1;padding:0.5rem 0.7rem;border:1px solid #d0d0e0;border-radius:8px;font-size:0.9rem;" value="' + esc(link.label || '') + '">' +
                 '<input type="text" data-ie-url placeholder="Lien" style="flex:1;padding:0.5rem 0.7rem;border:1px solid #d0d0e0;border-radius:8px;font-size:0.9rem;" value="' + esc(link.url || '') + '">' +
-                '<button type="button" data-ie-del style="padding:0.3rem 0.7rem;border:none;background:#fee;color:#c0392b;border-radius:8px;cursor:pointer;">âœ•</button>';
+                '<button type="button" data-ie-del style="padding:0.3rem 0.7rem;border:none;background:#fee;color:#c0392b;border-radius:8px;cursor:pointer;">✕</button>';
             row.querySelector('[data-ie-del]').addEventListener('click', function () {
                 row.remove();
             });
@@ -572,7 +572,7 @@
                     }
                 })
                 .catch(function () {
-                    msg.textContent = 'Erreur rÃ©seau.';
+                    msg.textContent = 'Erreur réseau.';
                     msg.style.display = 'block';
                     var saveBtn = overlay.querySelector('[data-ie-save]');
                     if (saveBtn) saveBtn.disabled = false;
@@ -588,7 +588,7 @@
         });
     });
 
-    /* ---------- Ã‰dition du menu principal (data-ie-menu-*) ---------- */
+    /* ---------- Édition du menu principal (data-ie-menu-*) ---------- */
     var menuData = window.__ieMenu || null;
 
     function menuPost(action, payload) {
@@ -609,7 +609,7 @@
         var existing = itemId ? items.filter(function (i) { return i.id === itemId; })[0] : null;
         var isEdit = !!existing;
 
-        // Parents candidats : Ã©lÃ©ments de premier niveau (parent === 0), hors Ã©lÃ©ment lui-mÃªme
+        // Parents candidats : éléments de premier niveau (parent === 0), hors élément lui-même
         var parents = items.filter(function (i) {
             return !i.parent && (!isEdit || i.id !== itemId);
         });
@@ -617,7 +617,7 @@
         var overlay = openModal('');
         var box = overlay.firstChild;
 
-        var parentOptions = '<option value="0">Aucun (Ã©lÃ©ment principal)</option>' +
+        var parentOptions = '<option value="0">Aucun (élément principal)</option>' +
             parents.map(function (p) {
                 return '<option value="' + p.id + '"' +
                     (isEdit && existing.parent === p.id ? ' selected' : '') + '>' +
@@ -627,22 +627,22 @@
         var body = document.createElement('div');
         body.style.cssText = 'padding:1.4rem 1.25rem 0;';
         body.innerHTML =
-            '<h3 style="margin:0 0 1rem;font-size:1.15rem;color:#1A1A2E;">' + (isEdit ? 'Modifier l\'Ã©lÃ©ment' : 'Ajouter un Ã©lÃ©ment') + '</h3>' +
+            '<h3 style="margin:0 0 1rem;font-size:1.15rem;color:#1A1A2E;">' + (isEdit ? 'Modifier l\'élément' : 'Ajouter un élément') + '</h3>' +
             '<label style="display:block;font-size:0.85rem;font-weight:600;color:#555;margin-bottom:0.3rem;">Titre</label>' +
             '<input type="text" data-ie-menu-title style="width:100%;padding:0.55rem 0.8rem;border:1px solid #d0d0e0;border-radius:8px;margin-bottom:1rem;font-size:0.95rem;">' +
             '<label style="display:block;font-size:0.85rem;font-weight:600;color:#555;margin-bottom:0.3rem;">Lien</label>' +
             '<input type="text" data-ie-menu-url style="width:100%;padding:0.55rem 0.8rem;border:1px solid #d0d0e0;border-radius:8px;margin-bottom:1rem;font-size:0.95rem;" placeholder="ex. documentation ou #features">' +
-            '<label style="display:block;font-size:0.85rem;font-weight:600;color:#555;margin-bottom:0.3rem;">IcÃ´ne (classes Font Awesome, facultatif)</label>' +
+            '<label style="display:block;font-size:0.85rem;font-weight:600;color:#555;margin-bottom:0.3rem;">Icône (classes Font Awesome, facultatif)</label>' +
             '<input type="text" data-ie-menu-icon style="width:100%;padding:0.55rem 0.8rem;border:1px solid #d0d0e0;border-radius:8px;margin-bottom:1rem;font-size:0.95rem;" placeholder="ex. fas fa-info-circle">' +
             '<div style="display:flex;gap:1rem;margin-bottom:1rem;">' +
-                '<div style="flex:1;"><label style="display:block;font-size:0.85rem;font-weight:600;color:#555;margin-bottom:0.3rem;">Ã‰lÃ©ment parent</label>' +
+                '<div style="flex:1;"><label style="display:block;font-size:0.85rem;font-weight:600;color:#555;margin-bottom:0.3rem;">Élément parent</label>' +
                 '<select data-ie-menu-parent style="width:100%;padding:0.55rem 0.8rem;border:1px solid #d0d0e0;border-radius:8px;font-size:0.95rem;">' + parentOptions + '</select></div>' +
                 '<div style="flex:1;"><label style="display:block;font-size:0.85rem;font-weight:600;color:#555;margin-bottom:0.3rem;">Position</label>' +
                 '<input type="number" data-ie-menu-position min="0" style="width:100%;padding:0.55rem 0.8rem;border:1px solid #d0d0e0;border-radius:8px;font-size:0.95rem;"></div>' +
             '</div>' +
             (isEdit
                 ? '<label style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem;color:#555;margin-bottom:1rem;cursor:pointer;">' +
-                    '<input type="checkbox" data-ie-menu-active> Afficher cet Ã©lÃ©ment</label>'
+                    '<input type="checkbox" data-ie-menu-active> Afficher cet élément</label>'
                 : '') +
             '<p data-ie-msg style="margin:0 0 1rem;font-size:0.85rem;color:#c0392b;display:none;"></p>';
 
@@ -711,7 +711,7 @@
                     }
                 })
                 .catch(function () {
-                    msg.textContent = 'Erreur rÃ©seau.';
+                    msg.textContent = 'Erreur réseau.';
                     msg.style.display = 'block';
                     var saveBtn = overlay.querySelector('[data-ie-save]');
                     if (saveBtn) saveBtn.disabled = false;
@@ -722,15 +722,15 @@
     function confirmDeleteMenu(itemId) {
         var items = (menuData && menuData.items) || [];
         var it = items.filter(function (i) { return i.id === itemId; })[0];
-        var label = it ? it.title : 'cet Ã©lÃ©ment';
+        var label = it ? it.title : 'cet élément';
         var overlay = openModal('');
         var box = overlay.firstChild;
 
         var body = document.createElement('div');
         body.style.cssText = 'padding:1.4rem 1.25rem 0;';
         body.innerHTML =
-            '<h3 style="margin:0 0 0.6rem;font-size:1.15rem;color:#1A1A2E;">Supprimer l\'Ã©lÃ©ment</h3>' +
-            '<p style="margin:0 0 1rem;font-size:0.9rem;color:#555;">Voulez-vous vraiment supprimer Â« ' + esc(label) + ' Â» ?</p>' +
+            '<h3 style="margin:0 0 0.6rem;font-size:1.15rem;color:#1A1A2E;">Supprimer l\'élément</h3>' +
+            '<p style="margin:0 0 1rem;font-size:0.9rem;color:#555;">Voulez-vous vraiment supprimer « ' + esc(label) + ' » ?</p>' +
             '<p data-ie-msg style="margin:0 0 1rem;font-size:0.85rem;color:#c0392b;display:none;"></p>';
 
         box.appendChild(body);
@@ -750,7 +750,7 @@
                     }
                 })
                 .catch(function () {
-                    msg.textContent = 'Erreur rÃ©seau.';
+                    msg.textContent = 'Erreur réseau.';
                     msg.style.display = 'block';
                     var saveBtn = overlay.querySelector('[data-ie-save]');
                     if (saveBtn) saveBtn.disabled = false;
@@ -787,7 +787,7 @@
         }
     }
 
-    /* Fermer le modal avec Ã‰chap */
+    /* Fermer le modal avec Échap */
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
             document.querySelectorAll('[data-ie-close]').forEach(function (btn) {

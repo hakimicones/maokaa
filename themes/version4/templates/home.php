@@ -1,7 +1,9 @@
 <?php
 require_once dirname(__DIR__, 3) . '/includes/shortcodes.php';
-require_once dirname(__DIR__) . '/includes/content.php';
+require_once dirname(__DIR__, 3) . '/themes/version4/includes/content.php';
 require_once dirname(__DIR__, 3) . '/app/models/News.php';
+require_once dirname(__DIR__, 3) . '/app/models/Gallery.php';
+require_once dirname(__DIR__, 3) . '/app/models/Partner.php';
 if (!function_exists('get_setting')) {
     require_once dirname(__DIR__, 3) . '/includes/settings_helpers.php';
 }
@@ -27,6 +29,14 @@ $hasBody     = $pageBody !== '' && !fatt_is_legacy_content($pageBody);
 // Actualités : depuis la base, sinon contenu statique type FATT
 $newsModel   = new News($pdo);
 $newsItems   = $newsModel->getRecent(3);
+
+// Galeries : derniers albums actifs du module Galeries
+$galleryModel = new Gallery($pdo);
+$homeGalleries = is_module_enabled('gallery') ? array_slice($galleryModel->getActive(), 0, 3) : [];
+
+// Partenaires : module partenaires
+$partnerModel = new Partner($pdo);
+$partners     = is_module_enabled('partners') ? $partnerModel->getAll(true) : [];
 
 $staticNews = [
     ['image' => 'news-1.jpg', 'category' => 'Actualité', 'title' => 'Nouveau championnat national U15', 'text' => 'La saison 2026-2027 débute avec le championnat national des moins de 15 ans du 15 au 20 novembre prochain.'],
@@ -148,7 +158,7 @@ $staticGallery = [
                             <div class="card-body">
                                 <h5 class="card-title"><i class="fas fa-medal me-2" style="color:#96bf11;"></i>Championnat National</h5>
                                 <p class="card-text text-muted">Du 15 au 20 novembre 2026, Alger accueille le championnat national senior et jeunes.</p>
-                                <a href="<?php echo BASE_URL; ?>competitions" class="btn btn-outline-primary">Voir détails</a>
+                                <a href="<?php echo BASE_URL; ?>competition" class="btn btn-outline-primary">Voir détails</a>
                             </div>
                         </div>
                     </div>
@@ -157,7 +167,7 @@ $staticGallery = [
                             <div class="card-body">
                                 <h5 class="card-title"><i class="fas fa-map-marked-alt me-2" style="color:#96bf11;"></i>Championnat Régional</h5>
                                 <p class="card-text text-muted">Les championnats régionaux se déroulent dans les wilayas du pays tout au long de l'année.</p>
-                                <a href="<?php echo BASE_URL; ?>competitions" class="btn btn-outline-primary">Voir détails</a>
+                                <a href="<?php echo BASE_URL; ?>ligues" class="btn btn-outline-primary">Voir détails</a>
                             </div>
                         </div>
                     </div>
@@ -165,7 +175,7 @@ $staticGallery = [
             </div>
         </section>
 
-        <!-- GALERIE -->
+        <!-- GALERIE : albums du module Galeries -->
         <section class="py-5" style="background-color:#f8f9fa;">
             <div class="container">
                 <div class="row">
@@ -174,22 +184,40 @@ $staticGallery = [
                     </div>
                 </div>
                 <div class="row">
-                    <?php foreach ($staticGallery as $g): ?>
-                    <div class="col-md-4 mb-4">
-                        <div class="gallery-item">
-                            <img src="<?php echo theme_url('assets/images/' . $g['image']); ?>" alt="<?php echo htmlspecialchars($g['title']); ?>">
-                            <div class="gallery-caption">
-                                <h4><?php echo htmlspecialchars($g['title']); ?></h4>
-                                <p><?php echo htmlspecialchars($g['text']); ?></p>
+                    <?php if (!empty($homeGalleries)): ?>
+                        <?php foreach ($homeGalleries as $album): ?>
+                        <div class="col-md-4 mb-4">
+                            <a href="<?php echo BASE_URL; ?>galeries?id=<?php echo (int)$album['id']; ?>" class="d-block text-decoration-none gallery-item">
+                                <img src="<?php echo BASE_URL . htmlspecialchars(ltrim($album['cover_image'] ?? 'themes/version4/assets/images/galerie-1.jpg', '/'), ENT_QUOTES, 'UTF-8'); ?>"
+                                     alt="<?php echo htmlspecialchars($album['title'], ENT_QUOTES, 'UTF-8'); ?>">
+                                <div class="gallery-caption">
+                                    <h4><?php echo htmlspecialchars($album['title'], ENT_QUOTES, 'UTF-8'); ?></h4>
+                                    <p><i class="fas fa-images me-1"></i><?php echo (int)$album['nb_images']; ?> photo<?php echo ((int)$album['nb_images'] > 1 ? 's' : ''); ?></p>
+                                </div>
+                            </a>
+                        </div>
+                        <?php endforeach; ?>
+                        <div class="col-12 text-center">
+                            <a href="<?php echo BASE_URL; ?>galeries" class="btn btn-outline-primary">Toutes les galeries <i class="fas fa-arrow-right ms-1"></i></a>
+                        </div>
+                    <?php else: ?>
+                        <?php foreach ($staticGallery as $g): ?>
+                        <div class="col-md-4 mb-4">
+                            <div class="gallery-item">
+                                <img src="<?php echo theme_url('assets/images/' . $g['image']); ?>" alt="<?php echo htmlspecialchars($g['title']); ?>">
+                                <div class="gallery-caption">
+                                    <h4><?php echo htmlspecialchars($g['title']); ?></h4>
+                                    <p><?php echo htmlspecialchars($g['text']); ?></p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <?php endforeach; ?>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
                 </div>
             </div>
         </section>
 
-        <!-- SPONSORS & PARTENAIRES -->
+        <!-- SPONSORS & PARTENAIRES : module partenaires -->
         <section class="py-5" style="background-color:#1f3a54; color:#fff;">
             <div class="container">
                 <div class="row">
@@ -198,11 +226,30 @@ $staticGallery = [
                     </div>
                 </div>
                 <div class="row align-items-center justify-content-center text-center g-4">
-                    <?php for ($i = 1; $i <= 5; $i++): ?>
-                    <div class="col-6 col-md-4 col-lg-2">
-                        <img src="<?php echo theme_url('assets/images/sponsor' . $i . '.png'); ?>" alt="Sponsor <?php echo $i; ?>" class="sponsor-logo img-fluid">
-                    </div>
-                    <?php endfor; ?>
+                    <?php if (!empty($partners)): ?>
+                        <?php foreach ($partners as $p): ?>
+                        <div class="col-6 col-md-4 col-lg-2">
+                            <?php if (!empty($p['website'])): ?>
+                            <a href="<?php echo htmlspecialchars($p['website'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener" title="<?php echo htmlspecialchars($p['name'], ENT_QUOTES, 'UTF-8'); ?>">
+                            <?php endif; ?>
+                            <?php if (!empty($p['logo'])): ?>
+                            <img src="<?php echo BASE_URL . htmlspecialchars(ltrim($p['logo'], '/'), ENT_QUOTES, 'UTF-8'); ?>"
+                                 alt="<?php echo htmlspecialchars($p['name'], ENT_QUOTES, 'UTF-8'); ?>" class="sponsor-logo img-fluid" style="background:#fff;border-radius:8px;padding:6px;">
+                            <?php else: ?>
+                            <span class="text-white fw-bold"><?php echo htmlspecialchars($p['name'], ENT_QUOTES, 'UTF-8'); ?></span>
+                            <?php endif; ?>
+                            <?php if (!empty($p['website'])): ?>
+                            </a>
+                            <?php endif; ?>
+                        </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <?php for ($i = 1; $i <= 5; $i++): ?>
+                        <div class="col-6 col-md-4 col-lg-2">
+                            <img src="<?php echo theme_url('assets/images/sponsor' . $i . '.png'); ?>" alt="Sponsor <?php echo $i; ?>" class="sponsor-logo img-fluid">
+                        </div>
+                        <?php endfor; ?>
+                    <?php endif; ?>
                 </div>
             </div>
         </section>

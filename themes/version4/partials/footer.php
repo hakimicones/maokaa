@@ -42,17 +42,17 @@ $copyright   = get_setting($pdo, 'footer_copyright', 'FATT — Tous droits rése
                 <ul class="footer-links">
                     <li><a href="<?php echo BASE_URL; ?>">Accueil</a></li>
                     <li><a href="<?php echo BASE_URL; ?>news">Actualités</a></li>
-                    <li><a href="<?php echo BASE_URL; ?>competitions">Compétitions</a></li>
-                    <li><a href="<?php echo BASE_URL; ?>galerie">Galeries</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>competition">Compétitions</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>galeries">Galeries</a></li>
                     <li><a href="<?php echo BASE_URL; ?>contact">Nous contacter</a></li>
                 </ul>
             </div>
             <div class="footer-column">
                 <h5 class="footer-title">La Fédération</h5>
                 <ul class="footer-links">
-                    <li><a href="<?php echo BASE_URL; ?>fatt/presentation">Présentation</a></li>
-                    <li><a href="<?php echo BASE_URL; ?>fatt/bureau">Bureau Exécutif</a></li>
-                    <li><a href="<?php echo BASE_URL; ?>fatt/palmares">Palmarès</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>fatt">La FATT</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>tennis">Tennis de Table</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>ligues">Ligues et Régions</a></li>
                     <li><a href="<?php echo BASE_URL; ?>dtn">D.T.N</a></li>
                     <li><a href="<?php echo BASE_URL; ?>annuaire">Annuaire</a></li>
                 </ul>
@@ -60,10 +60,11 @@ $copyright   = get_setting($pdo, 'footer_copyright', 'FATT — Tous droits rése
             <div class="footer-column">
                 <h5 class="footer-title">Compétitions</h5>
                 <ul class="footer-links">
-                    <li><a href="<?php echo BASE_URL; ?>competitions/national">Championnat National</a></li>
-                    <li><a href="<?php echo BASE_URL; ?>competitions/regional">Championnat Régional</a></li>
-                    <li><a href="<?php echo BASE_URL; ?>competitions/coupe">Coupe d'Algérie</a></li>
-                    <li><a href="<?php echo BASE_URL; ?>tennis-de-table">Tennis de Table</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>competition">Championnat National</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>calendrier-des-competitions">Calendrier 2025-2026</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>classements">Classement National</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>reglements-des-competitions">Règlements</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>liste-competitions">Toutes les compétitions</a></li>
                 </ul>
             </div>
         </div>
