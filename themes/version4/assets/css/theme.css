@@ -1305,3 +1305,37 @@ li[data-ie-menu-item]:focus-within > .ie-menu-actions {
   transition: opacity .2s;
 }
 .fatt-navbar .ie-menu-add:hover { opacity: 1; }
+/* --- Bouton d'édition des colonnes du footer (admin) --- */
+.footer-column { position: relative; }
+.ie-footer-edit,
+.btn-footer-edit {
+  position: absolute;
+  top: -.6rem;
+  right: -.2rem;
+  z-index: 20;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid #e7ebf1;
+  border-radius: 50%;
+  background: #fff;
+  color: #1f3a54;
+  font-size: .8rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .16s ease, background .15s, color .15s, transform .15s;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 12%);
+}
+.footer-column:hover > .ie-footer-edit,
+.footer-column:focus-within > .ie-footer-edit {
+  opacity: 1;
+  visibility: visible;
+}
+.ie-footer-edit:hover {
+  background: #f0f6d9;
+  color: #67850a;
+  transform: scale(1.08);
+}
