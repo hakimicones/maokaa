@@ -21,7 +21,7 @@ UPDATE content SET body = '<section class="py-5" style="background-color: #f8f9f
                 <div class="info-card">
                     <h3><i class="fas fa-file-download me-2"></i>Calendrier des compétitions nationales 2025-2026</h3>
                     <p>Le calendrier complet des compétitions nationales de la saison 2025-2026 est disponible au téléchargement.</p>
-                    <p><a href="/images/medias/Org%20et%20comp%C3%A9titions/calendrier%20des%20comp%C3%A9titions/CALENDRIER%2025-26.jpg" target="_blank" class="btn btn-primary"><i class="fas fa-download me-2"></i>TÉLÉCHARGER</a></p>
+                    <p><a href="/assets/images/medias/Org%20et%20comp%C3%A9titions/calendrier%20des%20comp%C3%A9titions/CALENDRIER%2025-26.jpg" target="_blank" class="btn btn-primary"><i class="fas fa-download me-2"></i>TÉLÉCHARGER</a></p>
                 </div>
 
                 <div class="info-card mt-4">
@@ -78,7 +78,7 @@ UPDATE content SET body = '<section class="py-5" style="background-color: #f8f9f
                 <div class="info-card text-center">
                     <h3><i class="fas fa-file-download me-2"></i>Calendrier 2025-2026</h3>
                     <p>Calendrier des compétitions nationales 2025-2026 :</p>
-                    <p><a href="/images/medias/Org%20et%20comp%C3%A9titions/calendrier%20des%20comp%C3%A9titions/CALENDRIER%2025-26.jpg" target="_blank" class="btn btn-primary btn-lg"><i class="fas fa-download me-2"></i>TÉLÉCHARGER</a></p>
+                    <p><a href="/assets/images/medias/Org%20et%20comp%C3%A9titions/calendrier%20des%20comp%C3%A9titions/CALENDRIER%2025-26.jpg" target="_blank" class="btn btn-primary btn-lg"><i class="fas fa-download me-2"></i>TÉLÉCHARGER</a></p>
                 </div>
             </div>
         </div>
@@ -102,55 +102,55 @@ UPDATE content SET body = '<section class="py-5" style="background-color: #f8f9f
                 <div class="info-card">
                     <h3 class="mb-4">Classements 2025-2026</h3>
                     <ul class="list-unstyled">
-                        <li class="mb-2">- <strong>Classement national seniors dames JUIN 2026 :</strong> <a href="/images/medias/Classement%20national/classements%2025-2026/Classement%20national%20seniors%20dames%20JUIN%202026.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement national seniors messieurs JUIN 2026 :</strong> <a href="/images/medias/Classement%20national/classements%2025-2026/Classement%20national%20seniors%20messieurs%20JUIN%202026.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement national jeunes filles Juin 2026 :</strong> <a href="/images/medias/Classement%20national/classements%2025-2026/classeemnt%20national%20jeunes%20Filles%20Juin%20%2026_.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement national jeunes garçons Juin 2026 :</strong> <a href="/images/medias/Classement%20national/classements%2025-2026/Classement%20National%20Jeunes%20Garcons%20JUIN%2026_.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement national jeunes filles 2025-2026 :</strong> <a href="/images/medias/Classement%20national/classements%2025-2026/classeemnt%20national%20jeunes%20Filles%20%20%2025-26%20-%20.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement national jeunes garçons 2025-2026 :</strong> <a href="/images/medias/Classement%20national/classements%2025-2026/Classeemnt%20National%20Jeunes%20Garcons%2025-26.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement national seniors dames JUIN 2026 :</strong> <a href="/assets/images/medias/Classement%20national/classements%2025-2026/Classement%20national%20seniors%20dames%20JUIN%202026.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement national seniors messieurs JUIN 2026 :</strong> <a href="/assets/images/medias/Classement%20national/classements%2025-2026/Classement%20national%20seniors%20messieurs%20JUIN%202026.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement national jeunes filles Juin 2026 :</strong> <a href="/assets/images/medias/Classement%20national/classements%2025-2026/classeemnt%20national%20jeunes%20Filles%20Juin%20%2026_.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement national jeunes garçons Juin 2026 :</strong> <a href="/assets/images/medias/Classement%20national/classements%2025-2026/Classement%20National%20Jeunes%20Garcons%20JUIN%2026_.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement national jeunes filles 2025-2026 :</strong> <a href="/assets/images/medias/Classement%20national/classements%2025-2026/classeemnt%20national%20jeunes%20Filles%20%20%2025-26%20-%20.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement national jeunes garçons 2025-2026 :</strong> <a href="/assets/images/medias/Classement%20national/classements%2025-2026/Classeemnt%20National%20Jeunes%20Garcons%2025-26.pdf" target="_blank">TELECHARGER</a></li>
                     </ul>
                     <hr>
                     <h3 class="mb-4 mt-4">Classements 2025</h3>
                     <ul class="list-unstyled">
-                        <li class="mb-2">- <strong>Classement national seniors Juillet 2025 :</strong> <a href="/images/medias/Classement%20national/Classt%202025/Classement%20national%20seniors%20JUILLET%202025.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement national jeunes Juin 2025 :</strong> <a href="/images/medias/Classement%20national/Classt%202025/Classement%20national%20jeunes%20%20JUIN%202025.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement Seniors Dames Février 2025 :</strong> <a href="/images/medias/Classement%20national/Classt%202025/Classement%20national%20Seniors%20dames%20F%C3%A9vrier%202025_.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement Seniors Messieurs Février 2025 :</strong> <a href="/images/medias/Classement%20national/Classt%202025/Classement%20national%20Seniors%20messieurs%20F%C3%A9vrier%202025_.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classements Jeunes Filles Janvier 2025 :</strong> <a href="/images/medias/Classement%20national/Classt%202025/Classeemnt%20national%20jeunes%20Filles%2001.25_.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classements Jeunes Garçons Janvier 2025 :</strong> <a href="/images/medias/Classement%20national/Classt%202025/Classeemnt%20national%20jeunes%20Garcons%2001.25_.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement national seniors Juillet 2025 :</strong> <a href="/assets/images/medias/Classement%20national/Classt%202025/Classement%20national%20seniors%20JUILLET%202025.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement national jeunes Juin 2025 :</strong> <a href="/assets/images/medias/Classement%20national/Classt%202025/Classement%20national%20jeunes%20%20JUIN%202025.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement Seniors Dames Février 2025 :</strong> <a href="/assets/images/medias/Classement%20national/Classt%202025/Classement%20national%20Seniors%20dames%20F%C3%A9vrier%202025_.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement Seniors Messieurs Février 2025 :</strong> <a href="/assets/images/medias/Classement%20national/Classt%202025/Classement%20national%20Seniors%20messieurs%20F%C3%A9vrier%202025_.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classements Jeunes Filles Janvier 2025 :</strong> <a href="/assets/images/medias/Classement%20national/Classt%202025/Classeemnt%20national%20jeunes%20Filles%2001.25_.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classements Jeunes Garçons Janvier 2025 :</strong> <a href="/assets/images/medias/Classement%20national/Classt%202025/Classeemnt%20national%20jeunes%20Garcons%2001.25_.pdf" target="_blank">TELECHARGER</a></li>
                     </ul>
                     <hr>
                     <h3 class="mb-4 mt-4">Classements 2024</h3>
                     <ul class="list-unstyled">
-                        <li class="mb-2">- <strong>Classement Jeunes (U9, U12, U15, U19 F et G) Novembre 2024 :</strong> <a href="/images/medias/Classement%20national/Classt%202024/Classement%20national%20Novembre%20%202024%20jeunes_.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement Seniors dames et messieurs Juillet 2024 :</strong> <a href="/images/medias/Classement%20national/Classt%202024/Classement%20national%20du%20Mois%20de%20JUILLET%202024%20Seniors_.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement Jeunes Mai 2024 + Système de notation :</strong> <a href="/images/medias/Classement%20national/Classt%202024/Classements%20nationaux%20Mai%202024%20jeunes%20%2B%20syst%C3%A8me%20de%20notation_.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement Jeunes Avril 2024 :</strong> <a href="/images/medias/Classement%20national/Classt%202024/Classement%20national%20jeunes%20_AVRIL%20%202024%20_.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement Jeunes Janvier 2024 :</strong> <a href="/images/medias/Classement%20national/Classt%202024/Classement%20national%20jeunes%20du%20Mois%20de%20decembre%20%202023.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement Seniors dames et messieurs Janvier 2024 :</strong> <a href="/images/medias/Classement%20national/Classt%202024/Classement%20national%20seniors%20du%20Mois%20de%20janvier%202024.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement Jeunes (U9, U12, U15, U19 F et G) Novembre 2024 :</strong> <a href="/assets/images/medias/Classement%20national/Classt%202024/Classement%20national%20Novembre%20%202024%20jeunes_.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement Seniors dames et messieurs Juillet 2024 :</strong> <a href="/assets/images/medias/Classement%20national/Classt%202024/Classement%20national%20du%20Mois%20de%20JUILLET%202024%20Seniors_.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement Jeunes Mai 2024 + Système de notation :</strong> <a href="/assets/images/medias/Classement%20national/Classt%202024/Classements%20nationaux%20Mai%202024%20jeunes%20%2B%20syst%C3%A8me%20de%20notation_.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement Jeunes Avril 2024 :</strong> <a href="/assets/images/medias/Classement%20national/Classt%202024/Classement%20national%20jeunes%20_AVRIL%20%202024%20_.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement Jeunes Janvier 2024 :</strong> <a href="/assets/images/medias/Classement%20national/Classt%202024/Classement%20national%20jeunes%20du%20Mois%20de%20decembre%20%202023.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement Seniors dames et messieurs Janvier 2024 :</strong> <a href="/assets/images/medias/Classement%20national/Classt%202024/Classement%20national%20seniors%20du%20Mois%20de%20janvier%202024.pdf" target="_blank">TELECHARGER</a></li>
                     </ul>
                     <hr>
                     <h3 class="mb-4 mt-4">Classements 2023</h3>
                     <ul class="list-unstyled">
-                        <li class="mb-2">- <strong>Classement Jeunes Novembre 2023 :</strong> <a href="/images/medias/Classement%20national/class%202023/Classement%20national%20du%20Mois%20de%20novembre%202023%20jeunes.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement Seniors dames et messieurs Novembre 2023 :</strong> <a href="/images/medias/Classement%20national/class%202023/Classement%20national%20du%20Mois%20de%20novembre%202023%20seniors.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement Jeunes Mars 2023 :</strong> <a href="/images/medias/Classement%20national/class%202023/CLASSEMENT%20NATIONAL%20JEUNES%20MARS%202023.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement Dames et Messieurs Février 2023 :</strong> <a href="/images/medias/Classement%20national/class%202023/Classement%20national%20D%20et%20M%20Mois%20de%20F%C3%A9vrier%202023.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement Jeunes Janvier 2023 :</strong> <a href="/images/medias/Classement%20national/class%202023/Classement%20national%20Jeunes%20F%20et%20G%20mois%20de%20Janvier%202023.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement Jeunes Novembre 2023 :</strong> <a href="/assets/images/medias/Classement%20national/class%202023/Classement%20national%20du%20Mois%20de%20novembre%202023%20jeunes.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement Seniors dames et messieurs Novembre 2023 :</strong> <a href="/assets/images/medias/Classement%20national/class%202023/Classement%20national%20du%20Mois%20de%20novembre%202023%20seniors.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement Jeunes Mars 2023 :</strong> <a href="/assets/images/medias/Classement%20national/class%202023/CLASSEMENT%20NATIONAL%20JEUNES%20MARS%202023.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement Dames et Messieurs Février 2023 :</strong> <a href="/assets/images/medias/Classement%20national/class%202023/Classement%20national%20D%20et%20M%20Mois%20de%20F%C3%A9vrier%202023.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement Jeunes Janvier 2023 :</strong> <a href="/assets/images/medias/Classement%20national/class%202023/Classement%20national%20Jeunes%20F%20et%20G%20mois%20de%20Janvier%202023.pdf" target="_blank">TELECHARGER</a></li>
                     </ul>
                     <hr>
                     <h3 class="mb-4 mt-4">Archives</h3>
                     <ul class="list-unstyled">
-                        <li class="mb-2">- <strong>Classement national de toutes les catégories au 31.12.2022 :</strong> <a href="/images/medias/Classement%20national/Classement%20national%20Decembre%202022.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement national de toutes les catégories au 31.12.2021 :</strong> <a href="/images/medias/Classement%20national/Classement%20national%20au%20Mois%20de%20Decembre%202021.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement national jeunes Février 2020 :</strong> <a href="/images/medias/Classement%20national/classement%202019-2020/Classement%20des%20jeunes%20%20F%C3%A9vrier%202020.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement national jeunes Octobre 2019 :</strong> <a href="/images/medias/Classement%20national/classement%202019-2020/Classement%20national%20jeunes%20oct%202019.pdf" target="_blank">TELECHARGER</a></li>
-                        <li class="mb-2">- <strong>Classement T.C Dames et Messieurs Novembre 2019 :</strong> <a href="/images/medias/Classement%20national/classement%202019-2020/Classement%20TC%20D%20et%20M%20mois%20de%20Novembre%202019.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement national de toutes les catégories au 31.12.2022 :</strong> <a href="/assets/images/medias/Classement%20national/Classement%20national%20Decembre%202022.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement national de toutes les catégories au 31.12.2021 :</strong> <a href="/assets/images/medias/Classement%20national/Classement%20national%20au%20Mois%20de%20Decembre%202021.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement national jeunes Février 2020 :</strong> <a href="/assets/images/medias/Classement%20national/classement%202019-2020/Classement%20des%20jeunes%20%20F%C3%A9vrier%202020.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement national jeunes Octobre 2019 :</strong> <a href="/assets/images/medias/Classement%20national/classement%202019-2020/Classement%20national%20jeunes%20oct%202019.pdf" target="_blank">TELECHARGER</a></li>
+                        <li class="mb-2">- <strong>Classement T.C Dames et Messieurs Novembre 2019 :</strong> <a href="/assets/images/medias/Classement%20national/classement%202019-2020/Classement%20TC%20D%20et%20M%20mois%20de%20Novembre%202019.pdf" target="_blank">TELECHARGER</a></li>
                     </ul>
                 </div>
                 <div class="info-card mt-4">
                     <p class="fst-italic">Pour comprendre le fonctionnement du classement national, veuillez télécharger le document explicatif en PDF :</p>
-                    <p><a href="/images/medias/Classement%20national/Fonctionnement%20du%20classement%20national%20.pdf" target="_blank" class="btn btn-outline-primary"><i class="fas fa-file-pdf me-2"></i>Fonctionnement du classement national</a></p>
+                    <p><a href="/assets/images/medias/Classement%20national/Fonctionnement%20du%20classement%20national%20.pdf" target="_blank" class="btn btn-outline-primary"><i class="fas fa-file-pdf me-2"></i>Fonctionnement du classement national</a></p>
                 </div>
             </div>
         </div>
@@ -173,8 +173,8 @@ UPDATE content SET body = '<section class="py-5" style="background-color: #f8f9f
             <div class="col-lg-8">
                 <div class="info-card text-center">
                     <p>Les règlements des compétitions peuvent être téléchargés en format PDF :</p>
-                    <p><a href="/images/medias/docs/R%C3%A8glements/R%C3%A9glements%20des%20competitions%20nationales%20%2024-25_.pdf" target="_blank" class="btn btn-primary btn-lg me-2 mb-2"><i class="fas fa-file-pdf me-2"></i>Règlement 2024-2025</a></p>
-                    <p><a href="/images/medias/docs/R%C3%A8glements/Reglement%20des%20comp%C3%A9titions%202015-2016.pdf" target="_blank" class="btn btn-outline-primary mb-2"><i class="fas fa-file-pdf me-2"></i>Règlement 2015-2016 (archive)</a></p>
+                    <p><a href="/assets/images/medias/docs/R%C3%A8glements/R%C3%A9glements%20des%20competitions%20nationales%20%2024-25_.pdf" target="_blank" class="btn btn-primary btn-lg me-2 mb-2"><i class="fas fa-file-pdf me-2"></i>Règlement 2024-2025</a></p>
+                    <p><a href="/assets/images/medias/docs/R%C3%A8glements/Reglement%20des%20comp%C3%A9titions%202015-2016.pdf" target="_blank" class="btn btn-outline-primary mb-2"><i class="fas fa-file-pdf me-2"></i>Règlement 2015-2016 (archive)</a></p>
                 </div>
             </div>
         </div>
@@ -203,9 +203,9 @@ UPDATE content SET body = '<section class="py-5" style="background-color: #f8f9f
                     <p><strong>Qualification individuel jeunes</strong> : la phase qualificative du championnat national individuel jeunes se tient à la Salle O.M.S du Centre de préparation des équipes Nationale, Souidania, Alger.</p>
                     <p><strong>Quotas</strong> : -10 ans, -12 ans, -15 ans, -18 ans et -21 ans : 05 Garçons et 05 Filles par catégorie.</p>
                     <p class="mb-1"><strong>Liste des Participants 1er CRI :</strong></p>
-                    <p><a href="/images/medias/Org%20et%20comp%C3%A9titions/Crit%C3%A9rium%20Nat%20Ind/CNI%2019-20/Liste%201er%20CRI%20Centre-Est.pdf" target="_blank">Télécharger</a></p>
+                    <p><a href="/assets/images/medias/Org%20et%20comp%C3%A9titions/Crit%C3%A9rium%20Nat%20Ind/CNI%2019-20/Liste%201er%20CRI%20Centre-Est.pdf" target="_blank">Télécharger</a></p>
                     <p class="mb-1"><strong>Les résultats 1er CRI Centre/Est 19-20 :</strong></p>
-                    <p><a href="/images/medias/Org%20et%20comp%C3%A9titions/Crit%C3%A9rium%20Nat%20Ind/CNI%2019-20/R%C3%A9sultats%201er%20CRI%20Centre%20Est%20%2019-20%20.pdf" target="_blank">Télécharger</a></p>
+                    <p><a href="/assets/images/medias/Org%20et%20comp%C3%A9titions/Crit%C3%A9rium%20Nat%20Ind/CNI%2019-20/R%C3%A9sultats%201er%20CRI%20Centre%20Est%20%2019-20%20.pdf" target="_blank">Télécharger</a></p>
                 </div>
             </div>
             <div class="col-md-4 mb-4">

@@ -270,6 +270,7 @@
     if (bodyEl) {
         initBodyField(bodyEl);
         initAiButton(bodyEl);
+        initLinkEditor(bodyEl);
     }
 
     // ── Toolbar WYSIWYG flottante (apparaît au focus d'un élément body) ──
@@ -685,6 +686,177 @@
                         showToast(data.message || 'Erreur inconnue', 'error');
                     }
                 });
+            });
+        });
+    }
+
+    // ── Éditeur de lien de téléchargement (data-ie-link) ──────────────────
+    // L'admin clique sur un bouton TÉLÉCHARGER (<a data-ie-link>) :
+    // un modal propose de saisir une URL ou de choisir un fichier du site.
+    function initLinkEditor(bodyEl) {
+        var linkBtns = bodyEl.querySelectorAll('a[data-ie-link]');
+        if (!linkBtns.length) return;
+
+        linkBtns.forEach(function (a) {
+            a.classList.add('ie-link-editable');
+            a.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                openLinkEditor(a, bodyEl);
+            });
+        });
+    }
+
+    function openLinkEditor(linkEl, bodyEl) {
+        var existing = document.getElementById('ie-link-editor');
+        if (existing) existing.remove();
+
+        var currentHref = linkEl.getAttribute('href') || '';
+
+        var editor = document.createElement('div');
+        editor.id = 'ie-link-editor';
+        editor.innerHTML =
+            '<div class="ie-link-editor-overlay"></div>' +
+            '<div class="ie-link-editor-dialog">' +
+                '<div class="ie-link-editor-header">' +
+                    '<span><i class="fas fa-link"></i> Modifier le lien de téléchargement</span>' +
+                    '<button class="ie-link-editor-close" type="button" aria-label="Fermer">&times;</button>' +
+                '</div>' +
+                '<div class="ie-link-editor-body">' +
+                    '<label class="ie-link-label">URL du fichier (PDF, image, page externe...)</label>' +
+                    '<input type="text" id="ie-link-url-input" class="ie-link-input" placeholder="ex. assets/docs/mon-document.pdf ou https://..." value="' + escapeAttr(currentHref) + '">' +
+                    '<div class="ie-link-actions-row">' +
+                        '<button type="button" id="ie-link-browse" class="ie-link-btn"><i class="fas fa-folder-open"></i> Parcourir les fichiers du site</button>' +
+                        '<button type="button" id="ie-link-clear" class="ie-link-btn ie-link-btn-danger" title="Vider le champ"><i class="fas fa-eraser"></i></button>' +
+                    '</div>' +
+                    '<div id="ie-link-picker" class="ie-link-picker" style="display:none;">' +
+                        '<input type="text" id="ie-link-filter" class="ie-link-input" placeholder="Filtrer par nom de fichier...">' +
+                        '<div id="ie-link-file-grid" class="ie-link-file-grid"><p class="ie-img-picker-empty">Chargement...</p></div>' +
+                    '</div>' +
+                    '<p id="ie-link-msg" class="ie-link-msg" style="display:none;"></p>' +
+                '</div>' +
+                '<div class="ie-link-editor-footer">' +
+                    '<button type="button" class="ie-link-btn" data-ie-link-cancel>Annuler</button>' +
+                    '<button type="button" class="ie-link-btn ie-link-btn-primary" data-ie-link-save><i class="fas fa-check"></i> Enregistrer le lien</button>' +
+                '</div>' +
+            '</div>';
+
+        document.body.appendChild(editor);
+
+        var overlay   = editor.querySelector('.ie-link-editor-overlay');
+        var closeBtn  = editor.querySelector('.ie-link-editor-close');
+        var urlInput  = editor.querySelector('#ie-link-url-input');
+        var browseBtn = editor.querySelector('#ie-link-browse');
+        var clearBtn  = editor.querySelector('#ie-link-clear');
+        var pickerBox = editor.querySelector('#ie-link-picker');
+        var fileGrid  = editor.querySelector('#ie-link-file-grid');
+        var filterInp = editor.querySelector('#ie-link-filter');
+        var msg       = editor.querySelector('#ie-link-msg');
+        var saveBtn   = editor.querySelector('[data-ie-link-save]');
+        var cancelBtn = editor.querySelector('[data-ie-link-cancel]');
+
+        function close() { editor.remove(); }
+
+        overlay.addEventListener('click', close);
+        closeBtn.addEventListener('click', close);
+        cancelBtn.addEventListener('click', close);
+
+        clearBtn.addEventListener('click', function () {
+            urlInput.value = '';
+            urlInput.focus();
+        });
+
+        // Parcourir : charger la liste des fichiers via l'API
+        var allFiles = null;
+        browseBtn.addEventListener('click', function () {
+            if (pickerBox.style.display === 'none') {
+                pickerBox.style.display = 'block';
+                browseBtn.innerHTML = '<i class="fas fa-folder-minus"></i> Masquer les fichiers';
+                if (!allFiles) {
+                    fetch(baseUrl + 'includes/list_media.php?type=pdf')
+                        .then(function (r) { return r.json(); })
+                        .then(function (data) {
+                            allFiles = data.files || [];
+                            renderFiles(allFiles);
+                        })
+                        .catch(function () {
+                            fileGrid.innerHTML = '<p class="ie-img-picker-empty">Erreur de chargement</p>';
+                        });
+                } else {
+                    renderFiles(allFiles);
+                }
+            } else {
+                pickerBox.style.display = 'none';
+                browseBtn.innerHTML = '<i class="fas fa-folder-open"></i> Parcourir les fichiers du site';
+            }
+        });
+
+        function renderFiles(files) {
+            var f = filterInp.value.trim().toLowerCase();
+            var shown = files.filter(function (file) {
+                return !f || file.name.toLowerCase().indexOf(f) !== -1;
+            }).slice(0, 200);
+
+            if (!shown.length) {
+                fileGrid.innerHTML = '<p class="ie-img-picker-empty">Aucun fichier trouvé</p>';
+                return;
+            }
+
+            fileGrid.innerHTML = shown.map(function (file) {
+                var icon = file.kind === 'pdf' ? 'fa-file-pdf' : (file.kind === 'doc' ? 'fa-file-lines' : 'fa-file-image');
+                var sizeKb = Math.round(file.size / 1024);
+                return '<button type="button" class="ie-link-file-item" data-url="' + escapeAttr(file.path) + '">' +
+                    '<i class="fas ' + icon + ' ie-link-file-icon"></i>' +
+                    '<span class="ie-link-file-name">' + escapeHtml(file.name) + '</span>' +
+                    '<span class="ie-link-file-meta">' + sizeKb + ' Ko</span>' +
+                    '</button>';
+            }).join('');
+
+            fileGrid.querySelectorAll('.ie-link-file-item').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    urlInput.value = this.getAttribute('data-url');
+                    pickerBox.style.display = 'none';
+                    browseBtn.innerHTML = '<i class="fas fa-folder-open"></i> Parcourir les fichiers du site';
+                    msg.style.display = 'none';
+                });
+            });
+        }
+
+        filterInp.addEventListener('input', function () {
+            if (allFiles) renderFiles(allFiles);
+        });
+
+        // Enregistrer
+        saveBtn.addEventListener('click', function () {
+            var newHref = urlInput.value.trim();
+            if (newHref === '') {
+                msg.textContent = 'L\'URL ne peut pas être vide. Utilisez la suppression du lien depuis l\'admin si nécessaire.';
+                msg.style.display = 'block';
+                return;
+            }
+
+            // Normaliser : chemin interne relatif -> préfixer BASE_URL pour l'affichage
+            // En base on stocke le chemin relatif (assets/... ou images/...) ;
+            // les URL absolues http(s)/mailto/tel restent telles quelles.
+            var storedHref = newHref;
+            var displayHref = newHref;
+            if (!/^(https?:)?\/\//i.test(newHref) && !/^(mailto|tel):/i.test(newHref) && newHref.charAt(0) !== '#') {
+                // interne : retirer le BASE_URL éventuellement présent dans l'input
+                displayHref = newHref.replace(new RegExp('^' + baseUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), '');
+                if (displayHref.charAt(0) === '/') displayHref = displayHref.substring(1);
+                storedHref = displayHref;
+                displayHref = baseUrl + displayHref;
+            }
+
+            // Mettre à jour le DOM puis resauvegarder tout le body
+            linkEl.setAttribute('href', displayHref);
+            close();
+            serializeAndSaveBody(bodyEl, function (ok, data) {
+                if (ok) {
+                    showToast(data.message || 'Lien mis à jour', 'success');
+                } else {
+                    showToast(data.message || 'Erreur inconnue', 'error');
+                }
             });
         });
     }
