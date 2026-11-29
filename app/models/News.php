@@ -42,6 +42,14 @@ class News {
         $stmt->execute([$id]);
         return $stmt->fetch();
     }
+
+    // Récupère une actualité SANS filtrer sur le statut (usage admin :
+    // édition des brouillons). Le front public continue d'utiliser getById().
+    public function getByIdAdmin($id) {
+        $stmt = $this->pdo->prepare("SELECT * FROM {$this->table} WHERE id = ?");
+        $stmt->execute([(int)$id]);
+        return $stmt->fetch();
+    }
     
     public function getBySlug($slug) {
         $stmt = $this->pdo->prepare(

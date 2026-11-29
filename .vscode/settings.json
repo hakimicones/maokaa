@@ -15,5 +15,6 @@
             "username": "root",
             "password": ""
         }
-    ]
+    ],
+    "python.terminal.useEnvFile": true
 }

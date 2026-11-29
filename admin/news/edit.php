@@ -10,7 +10,9 @@ requirePasswordChange();
 
 $newsModel = new News($pdo);
 $newsId = (int)($_GET['id'] ?? 0);
-$article = $newsModel->getById($newsId);
+// Utilise getByIdAdmin() pour pouvoir éditer les brouillons (getById()
+// filtre sur status='published' et renverrait "introuvable" pour un brouillon).
+$article = $newsModel->getByIdAdmin($newsId);
 
 if (!$article) {
     http_response_code(404);
