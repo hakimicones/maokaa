@@ -67,6 +67,7 @@ $csrfToken = generateCSRFToken();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Modifier une actualité - Administrator</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         body { background: #f5f5f5; font-family: 'Segoe UI', sans-serif; }
         .form-card { background: #fff; border-radius: 12px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,.06); }
@@ -119,5 +120,16 @@ $csrfToken = generateCSRFToken();
         </form>
     </div>
 </div>
+<script>
+    window.newsEditorBaseUrl = <?php echo json_encode(BASE_URL); ?>;
+    window.newsEditorCsrf    = <?php echo json_encode($csrfToken); ?>;
+</script>
+<script src="https://cdn.jsdelivr.net/npm/tinymce@6.8.4/tinymce.min.js"></script>
+<script src="<?php echo BASE_URL; ?>assets/js/news-wysiwyg.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        initNewsEditor('textarea[name="content"]');
+    });
+</script>
 </body>
 </html>
