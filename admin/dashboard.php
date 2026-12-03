@@ -31,6 +31,7 @@ require_once __DIR__ . '/../app/models/Contact.php';
 require_once __DIR__ . '/../app/models/Content.php';
 require_once __DIR__ . '/../app/models/User.php';
 require_once __DIR__ . '/../app/models/Gallery.php';
+require_once __DIR__ . '/../app/models/Competition.php';
 
 
 
@@ -44,6 +45,7 @@ $contactModel = new Contact($pdo);
 $contentModel = new Content($pdo);
 $UserModel = new User($pdo);
 $galleryModel = new Gallery($pdo);
+$competitionModel = new Competition($pdo);
 
 
 // Obtenir les statistiques
@@ -54,14 +56,16 @@ $stats = [
     'total_partners' => $partnerModel->count(),
     'total_news' => $newsModel->count(),
     'total_galeries' => $galleryModel->count(),
+    'total_competitions' => $competitionModel->count(),
     'unread_messages' => $contactModel->count(true),
     'total_content_pages' => count($contentModel->listAll(false)),
     'total_users'         => $UserModel->count(), // ← AJOUTER
 
 ];
 
-// Charger les galeries pour la section
+// Charger les galeries et compétitions pour leurs sections
 $galeries = $galleryModel->getAll();
+$competitions = $competitionModel->getAllAdmin();
 
 // Déterminer la section active
 $section = $_GET['section'] ?? 'overview';
@@ -131,6 +135,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ]);
                 setFlash('success', 'Visibilité de la galerie modifiée');
                 logAudit('toggle_gallery', 'ID: ' . $_POST['id']);
+            }
+            break;
+
+        case 'delete_competition':
+            if (!is_module_enabled('competitions')) break;
+            if ($competitionModel->delete($_POST['id'])) {
+                setFlash('success', 'Compétition supprimée avec succès');
+                logAudit('delete_competition', 'ID: ' . $_POST['id']);
             }
             break;
 
@@ -798,6 +810,13 @@ $csrfToken = generateCSRFToken();
                 </a>
             </li>
             <?php endif; ?>
+            <?php if (is_module_enabled('competitions')): ?>
+            <li class="nav-item">
+                <a href="?section=competitions" class="nav-link <?php echo $section === 'competitions' ? 'active' : ''; ?>">
+                    <i class="fas fa-trophy"></i> Compétitions
+                </a>
+            </li>
+            <?php endif; ?>
             <?php if (is_module_enabled('messages')): ?>
             <li class="nav-item">
                 <a href="?section=messages" class="nav-link <?php echo $section === 'messages' ? 'active' : ''; ?>">
@@ -1399,6 +1418,68 @@ $csrfToken = generateCSRFToken();
                                     <input type="hidden" name="action" value="delete_gallery">
                                     <input type="hidden" name="id" value="<?php echo $album['id']; ?>">
                                     <button type="submit" class="btn btn-sm btn-danger btn-action" onclick="return confirm('Confirmer la suppression de cette galerie et de toutes ses photos ?')">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <?php endif; ?>
+
+        <!-- Compétitions Section -->
+        <?php if (is_module_enabled('competitions')): ?>
+        <div class="content-section <?php echo $section === 'competitions' ? 'active' : ''; ?>" id="competitions">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3>Gestion des Compétitions</h3>
+                <a href="competitions/create.php" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Ajouter une compétition
+                </a>
+            </div>
+
+            <div class="data-table">
+                <table class="table table-hover mb-0" id="dt-competitions" data-datatable data-dt-columns='[{"select":5,"sortable":false}]'>
+                    <thead>
+                        <tr>
+                            <th>Titre</th>
+                            <th>Type</th>
+                            <th>Lieu</th>
+                            <th>Dates</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($competitions as $c): ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars($c['title']); ?></td>
+                            <td><span class="badge bg-secondary"><?php echo htmlspecialchars($c['type'] ?? '—'); ?></span></td>
+                            <td><?php echo htmlspecialchars($c['lieu'] ?? '—'); ?></td>
+                            <td>
+                                <?php
+                                $dd = $c['date_debut'] ? date('d/m/Y', strtotime($c['date_debut'])) : '';
+                                $df = $c['date_fin'] ? date('d/m/Y', strtotime($c['date_fin'])) : '';
+                                if ($dd && $df && $dd !== $df) {
+                                    echo $dd . ' → ' . $df;
+                                } else {
+                                    echo $dd ?: '—';
+                                }
+                                ?>
+                            </td>
+                            <td>
+                                <span class="badge <?php echo $c['status'] === 'published' ? 'bg-success' : 'bg-warning'; ?>">
+                                    <?php echo $c['status'] === 'published' ? 'Publiée' : 'Brouillon'; ?>
+                                </span>
+                            </td>
+                            <td>
+                                <a href="competitions/edit.php?id=<?php echo $c['id']; ?>" class="btn btn-sm btn-primary btn-action">Éditer</a>
+                                <a href="<?php echo BASE_URL; ?>competition?id=<?php echo $c['id']; ?>" target="_blank" class="btn btn-sm btn-outline-secondary btn-action" title="Voir sur le site"><i class="fas fa-eye"></i></a>
+                                <form method="POST" style="display: inline;">
+                                    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>">
+                                    <input type="hidden" name="action" value="delete_competition">
+                                    <input type="hidden" name="id" value="<?php echo $c['id']; ?>">
+                                    <button type="submit" class="btn btn-sm btn-danger btn-action" onclick="return confirm('Confirmer la suppression de cette compétition ?')">Supprimer</button>
                                 </form>
                             </td>
                         </tr>

@@ -113,6 +113,9 @@ function render_shortcode(string $tag, array $atts, PDO $pdo): string
         'splide_carousel'   => 'sliders',
         'contact_form'      => 'messages',
         'quote_form'        => 'messages',
+        'competitions'      => 'competitions',
+        'gallery'           => 'gallery',
+        'gallery_album'     => 'gallery',
         'menu'              => 'menus',
         'pages_list'        => 'pages',
     ];
@@ -128,6 +131,7 @@ function render_shortcode(string $tag, array $atts, PDO $pdo): string
         case 'brands':            return render_block_brands($pdo, $title);
         case 'partners':          return render_block_partners($pdo, $title);
         case 'contact_form':      return render_block_contact_form($pdo, $title);
+        case 'competitions':      return render_block_competitions($pdo, $limit, $title);
         case 'gallery':           return render_block_gallery($pdo, $atts);
         case 'gallery_album':     return render_block_gallery_album($pdo, $atts);
         case 'splide_carousel':
@@ -516,5 +520,53 @@ function render_block_gallery_album(PDO $pdo, array $atts = []): string
             . '</a></div>';
     }
     $html .= '</div></div></section>';
+    return $html;
+}
+
+/* ============================================================
+   COMPÉTITIONS — shortcode [competitions limit=N title="..."]
+   Table : competitions
+   ============================================================ */
+
+/**
+ * [competitions] — liste des compétitions publiées sous forme de cartes.
+ * Attributs : title (titre de section optionnel), limit (0 = tout)
+ */
+function render_block_competitions(PDO $pdo, int $limit = 6, string $blockTitle = ''): string
+{
+    require_once __DIR__ . '/../app/models/Competition.php';
+    $model = new Competition($pdo);
+    $comps = $model->getAll($limit > 0 ? $limit : null);
+
+    if (empty($comps)) {
+        return '';
+    }
+
+    $html = '<section class="py-5" style="background-color:#ffffff;"><div class="container">';
+    if ($blockTitle !== '') {
+        $html .= '<div class="row"><div class="col-md-12 text-center mb-5">'
+            . '<h2 class="section-title text-center"><i class="fas fa-trophy me-2"></i>' . htmlspecialchars($blockTitle, ENT_QUOTES, 'UTF-8') . '</h2>'
+            . '</div></div>';
+    }
+    $html .= '<div class="row g-4">';
+
+    foreach ($comps as $c) {
+        $html .= '<div class="col-md-6 col-lg-4">'
+            . '<div class="news-card card h-100">'
+            . '<div class="card-body d-flex flex-column">'
+            . '<span class="card-category">' . htmlspecialchars($c['type'] ?? 'Compétition', ENT_QUOTES, 'UTF-8') . '</span>'
+            . '<h5 class="card-title">' . htmlspecialchars($c['title'], ENT_QUOTES, 'UTF-8') . '</h5>'
+            . (!empty($c['excerpt']) ? '<p class="card-text text-muted flex-grow-1">' . htmlspecialchars($c['excerpt'], ENT_QUOTES, 'UTF-8') . '</p>' : '')
+            . '<p class="text-muted small mb-2">'
+            . '<i class="fas fa-location-dot me-1"></i>' . htmlspecialchars($c['lieu'] ?? '—', ENT_QUOTES, 'UTF-8')
+            . (!empty($c['date_debut']) ? '&nbsp;·&nbsp;<i class="far fa-calendar-alt me-1"></i>' . date('d/m/Y', strtotime($c['date_debut'])) : '')
+            . '</p>'
+            . '<a href="' . BASE_URL . 'competition?id=' . (int)$c['id'] . '" class="btn btn-outline-primary mt-auto">Détails</a>'
+            . '</div></div></div>';
+    }
+
+    $html .= '</div>';
+    $html .= '<div class="text-center mt-4"><a href="' . BASE_URL . 'competition" class="btn btn-outline-primary">Toutes les compétitions <i class="fas fa-arrow-right ms-1"></i></a></div>';
+    $html .= '</div></section>';
     return $html;
 }

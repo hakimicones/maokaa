@@ -106,7 +106,15 @@ $csrfToken = generateCSRFToken();
                 <label class="form-label">Nouvelle image</label>
                 <input type="file" name="image" class="form-control" accept="image/png,image/jpeg,image/webp">
                 <?php if (!empty($article['image'])): ?>
-                    <div class="mt-2"><img src="<?php echo htmlspecialchars($article['image']); ?>" style="max-width: 220px; border-radius: 8px;"></div>
+                    <?php
+                    // Chemin relatif ("assets/images/news/...") -> préfixer BASE_URL.
+                    // Sinon le navigateur le résout contre admin/news/ et produit un 404.
+                    $img = $article['image'];
+                    if (!preg_match('#^(https?:)?//|^/#', $img)) {
+                        $img = BASE_URL . ltrim($img, '/');
+                    }
+                    ?>
+                    <div class="mt-2"><img src="<?php echo htmlspecialchars($img); ?>" style="max-width: 220px; border-radius: 8px;"></div>
                 <?php endif; ?>
             </div>
             <div class="mb-3">
